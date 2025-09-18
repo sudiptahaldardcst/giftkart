@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiftKart - Personalized Gifting</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    body {
+      background-color: #0a0a0a;
+      background-image: url('https://www.transparenttextures.com/patterns/dark-brick-wall.png');
+      color: #f1f5f9;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .neon-icon-background {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+    }
+    .neon-gift-icon {
+      position: absolute; font-size: 5rem; opacity: 0.15; animation: pulse 4s infinite alternate;
+    }
+    .gift-1 { top: 10%; left: 5%; color: #0ff; text-shadow: 0 0 15px #0ff; }
+    .gift-2 { top: 20%; right: 10%; font-size: 3rem; color: #f0f; text-shadow: 0 0 15px #f0f; animation-delay: 1s; }
+    .gift-3 { bottom: 15%; left: 15%; font-size: 6rem; color: #0ff; text-shadow: 0 0 15px #0ff; animation-delay: 2s; }
+    .gift-4 { bottom: 5%; right: 5%; color: #f0f; text-shadow: 0 0 15px #f0f; animation-delay: 3s; }
+    .gift-5 { top: 55%; left: 40%; font-size: 2.5rem; color: #0ff; text-shadow: 0 0 15px #0ff; animation-delay: 1.5s; }
+    .gift-6 { top: 70%; right: 25%; color: #f0f; text-shadow: 0 0 15px #f0f; }
+    @keyframes pulse { from { opacity: 0.1; transform: scale(0.95); } to { opacity: 0.25; transform: scale(1.05); } }
+
+    .neon-title {
+      font-family: 'Pacifico', cursive; color: #e0ffff; font-size: 5rem; text-align: center; animation: flicker-cyan 1.5s infinite alternate;
+      text-shadow: 0 0 7px #fff, 0 0 10px #7df9ff, 0 0 21px #7df9ff, 0 0 42px #00ffff, 0 0 82px #00ffff, 0 0 92px #00ffff, 0 0 102px #00ffff, 0 0 151px #00ffff;
+    }
+    @keyframes flicker-cyan {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 4px #fff, 0 0 11px #7df9ff, 0 0 19px #7df9ff, 0 0 40px #00ffff, 0 0 80px #00ffff, 0 0 90px #00ffff, 0 0 100px #00ffff, 0 0 150px #00ffff;
+      }
+      20%, 24%, 55% { text-shadow: none; }
+    }
+
+    .neon-card {
+      background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(5px); border: 2px solid #f0f; border-radius: 0.75rem; transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.6), inset 0 0 5px rgba(255, 0, 255, 0.4); text-shadow: 0 0 3px rgba(255, 0, 255, 0.6);
+    }
+    .neon-card:hover {
+      transform: translateY(-5px); border-color: #fff; box-shadow: 0 0 25px rgba(255, 0, 255, 1), inset 0 0 10px rgba(255, 0, 255, 0.6);
+    }
+    
+    .neon-contact-box {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; margin-top: 1rem; background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(5px); border: 2px solid #0ff; border-radius: 0.5rem; box-shadow: 0 0 15px rgba(0, 255, 255, 0.6), inset 0 0 5px rgba(0, 255, 255, 0.4);
+      color: #e0ffff; text-shadow: 0 0 5px #0ff; transition: all 0.3s ease; text-decoration: none;
+    }
+    .neon-contact-box:hover {
+      border-color: #fff; box-shadow: 0 0 25px rgba(0, 255, 255, 1), inset 0 0 10px rgba(0, 255, 255, 0.6); transform: translateY(-2px);
+    }
+
+    .whatsapp-button {
+      position: fixed; bottom: 2rem; right: 2rem; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 1000; transition: transform 0.3s ease; text-decoration: none;
+    }
+    .whatsapp-button:hover { transform: scale(1.1); }
+    
+    .view-screen { animation: fadeIn 0.5s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .mobile-cover-card {
+        width: 100%; max-width: 280px; height: 500px; padding: 2rem; font-size: 1.5rem;
+        font-weight: 600; text-align: center; cursor: pointer; display: flex;
+        justify-content: center; align-items: center; position: relative; border-radius: 2rem;
+    }
+    .mobile-cover-card::before {
+        content: ''; position: absolute; top: 1.5rem; left: 1.5rem; width: 3rem; height: 3rem;
+        background: rgba(10, 10, 10, 0.5); border-radius: 0.75rem;
+        border: 2px solid rgba(255, 0, 255, 0.6); box-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+    }
+
+    .mug-card {
+        flex: 1; position: relative; font-size: 1.25rem; font-weight: 600; text-align: center; cursor: pointer;
+        border-radius: 0.5rem 0.5rem 50% 50% / 0.5rem 0.5rem 20% 20%; height: 18rem;
+        display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .mug-card::before {
+        content: ''; position: absolute; top: -1.5rem; left: 0; width: 100%; height: 3rem;
+        background: rgba(10, 10, 10, 0.6); border: 2px solid #f0f; border-radius: 50%;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+    }
+    .mug-card::after {
+        content: ''; position: absolute; top: 50%; transform: translateY(-50%); right: -2.5rem; width: 2.5rem; height: 5rem;
+        border: 10px solid #f0f; border-left: none; border-radius: 0 1.5rem 1.5rem 0;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+    }
+    .mug-card.heart-handle::after {
+        border: none; width: 3.5rem; height: 3.5rem; background: #f0f;
+        box-shadow: 0 0 15px #f0f; transform: translateY(-50%) rotate(-45deg); right: -3rem; top: 50%; border-radius: 0;
+    }
+    .mug-card.heart-handle:hover::after { background: #fff; }
+    .mug-card.heart-handle::after::before, .mug-card.heart-handle::after::after {
+        content: ''; position: absolute; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+        background: inherit; box-shadow: inherit;
+    }
+    .mug-card.heart-handle::after::before { top: -1.75rem; left: 0; }
+    .mug-card.heart-handle::after::after { top: 0; left: -1.75rem; }
+    
+    .product-card {
+        border-color: #0ff;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    }
+    .product-card:hover {
+        border-color: #fff;
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+    }
+    .whatsapp-buy-btn {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        background-color: #25D366; color: white; font-weight: 600;
+        padding: 0.75rem 1rem; border-radius: 0.5rem;
+        text-decoration: none; transition: background-color 0.3s;
+    }
+    .whatsapp-buy-btn:hover {
+        background-color: #128C7E;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="neon-icon-background">
+    <i class="fa-solid fa-gift neon-gift-icon gift-1"></i><i class="fa-solid fa-gift neon-gift-icon gift-2"></i><i class="fa-solid fa-gift neon-gift-icon gift-3"></i><i class="fa-solid fa-gift neon-gift-icon gift-4"></i><i class="fa-solid fa-gift neon-gift-icon gift-5"></i><i class="fa-solid fa-gift neon-gift-icon gift-6"></i>
+  </div>
+  
+  <div id="main-layout" class="view-screen">
+    <div class="container mx-auto px-4 py-8 relative z-10">
+      <header class="text-center my-12">
+        <h1 class="neon-title">GiftKart</h1>
+        <p class="text-lg text-slate-300 mt-4" style="text-shadow: 0 0 5px #f0f;">Your Destination for Personalized Gifting</p>
+        <a href="tel:+918170930852" class="neon-contact-box"><i class="fa-solid fa-phone"></i><span>8170930852</span></a>
+      </header>
+
+      <div class="flex justify-center gap-4 mb-4">
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="mobile-cover-view"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Covers</button>
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="mugs-view"><i class="fa-solid fa-mug-hot"></i> Coffee Mugs</button>
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="frames-view"><i class="fa-solid fa-image"></i> Photo Frames</button>
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="cushions-view"><i class="fa-solid fa-couch"></i> Cushions</button>
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="sippers-view"><i class="fa-solid fa-bottle-water"></i> Sipper Bottles</button>
+        <button class="category-tab neon-card flex-1 flex justify-center items-center gap-2 px-4 py-4" data-target="others-view"><i class="fa-solid fa-ellipsis"></i> Others</button>
+      </div>
+
+      <div class="mt-24">
+        <h2 class="text-3xl font-bold text-center text-cyan-400 mb-8" style="text-shadow: 0 0 10px #0ff;">Featured Products</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-7xl mx-auto">
+          <div class="neon-card p-3 h-20 flex items-center justify-center text-center"><h3 class="font-semibold text-sm">Custom Keychains</h3></div>
+          <div class="neon-card p-3 h-20 flex items-center justify-center text-center"><h3 class="font-semibold text-sm">Photo Coasters</h3></div>
+          <div class="neon-card p-3 h-20 flex items-center justify-center text-center"><h3 class="font-semibold text-sm">Wall Clocks</h3></div>
+          <div class="neon-card p-3 h-20 flex items-center justify-center text-center"><h3 class="font-semibold text-sm">And More...</h3></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-cover-view" class="view-screen hidden">
+    <div class="min-h-screen flex flex-col items-center p-4">
+        <button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button>
+        
+        <button id="back-to-mobile-subs" class="neon-contact-box absolute top-4 right-4 hidden"><i class="fa-solid fa-arrow-left"></i><span>Back to Cover Types</span></button>
+
+        <div id="mobile-sub-categories" class="flex flex-col justify-center items-center min-h-screen w-full">
+            <h2 class="text-4xl font-bold text-center text-cyan-400 mb-12" style="text-shadow: 0 0 10px #0ff;">Choose a Cover Type</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                <div class="mobile-cover-card neon-card sub-item-card" data-product-target="2d-metal-products">2D Metal Cover</div>
+                <div class="mobile-cover-card neon-card sub-item-card" data-product-target="3d-hard-case-products">3D Hard Case</div>
+            </div>
+        </div>
+        
+        <div id="2d-metal-products" class="w-full max-w-7xl hidden product-grid">
+            <h3 class="text-3xl font-semibold text-pink-400 mt-20 mb-6 text-center" style="text-shadow: 0 0 8px #f0f;">2D Metal Covers</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://i.ibb.co/ksLKYGtM/10-1.jpg" alt="Metal Case" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Owl Design Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+                        <small class="text-slate-400">Code: OWL-2D-001</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-001" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://i.ibb.co/FbQbsZbH/OWL-2-D-002.jpg" alt="Metal Case" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Artistic Owl Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+                        <small class="text-slate-400">Code: OWL-2D-002</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-002" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://i.ibb.co/p6j2KMfz/OWL-2-D-003.jpg" alt="Metal Case" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Night Owl Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+                        <small class="text-slate-400">Code: OWL-2D-003</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-003" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://i.ibb.co/60032YK4/OWL-2-D-004.jpg" alt="METAL" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Colourful Owl Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+                        <small class="text-slate-400">Code: OWL-2D-004</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-004" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://i.ibb.co/939Wwpkb/OWL-2-D-005.jpg" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Wise Owl Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+                        <small class="text-slate-400">Code: OWL-2D-005</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-005" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+		<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/bgR8ZLvq/OWL-2-D-006.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-006</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-006" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+		<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/fYWrYFqw/OWL-2-D-007.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-007</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-007" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+		<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/gFFXY9nZ/OWL-2-D-008.jpg" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-008</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-008" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+			<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/B2tVGZSC/OWL-2-D-009.jpg" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-009</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-009" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+            
+		<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/35mrFBzb/OWL-2-D-010.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-010</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-010" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+                       </div>
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/n85GyN7n/OWL-2-D-011.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: OWL-2D-011</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20OWL-2D-011" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/R4PvFkhh/GANESH-2-D-001.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-001</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-001" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/4w4jgLxj/GANESH-2-D-002.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-002</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-002" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/j9XxH41w/GANESH-2-D-003.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-003</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-003" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/pBBbwVr5/GANESH-2-D-004.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-004</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-004" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/spbqmbj4/GANESH-2-D-005.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-005</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-005" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/sJ1ypPQX/GANESH-2-D-006.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-006</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-006" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/tMTWsKHJ/GANESH-2-D-007.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-007</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-007" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/tp5ZqVMp/GANESH-2-D-008.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-008</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-008" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/KxSVJxhB/GANESH-2-D-009.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-009</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-009" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/HLw5svMn/GANESH-2-D-010.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-010</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-010" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/HfpwLjCK/GANESH-2-D-011.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-011</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-011" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/PZBGk9bD/GANESH-2-D-012.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-012</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-012" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/vx5Y209C/GANESH-2-D-013.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-013</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-013" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/Hf0xDCZw/GANESH-2-D-014.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-014</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-014" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/p6z5mxKw/GANESH-2-D-015.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-015</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-015" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/8nsBcTBH/GANESH-2-D-016.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-016</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-016" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/216GW32L/GANESH-2-D-017.jpg" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-017</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-017" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/dwc9CRHX/GANESH-2-D-018.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-018</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-018" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/JwT0MVPk/GANESH-2-D-019.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: GANESH-2D-019</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20GANESH-2D-019" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/6Rgn8HvY/MAHADEV-2-D-001.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-001</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-001" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/C59R80b4/MAHADEV-2-D-002.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-002</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-002" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/rRKSstZP/MAHADEV-2-D-003.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-003</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-003" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/W4G1BF0S/MAHADEV-2-D-004.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-004</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-004" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/rRXs4r2P/MAHADEV-2-D-005.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-005</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-005" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/KcG4r6Dq/MAHADEV-2-D-006.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-006</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-006" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/DdkG2yh/MAHADEV-2-D-007.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-007</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-007" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/chjnWX6x/MAHADEV-2-D-008.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-008</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-008" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/HTr4L9nq/MAHADEV-2-D-009.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-009</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-009" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/yBFKrLsV/MAHADEV-2-D-010.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-010</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-010" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/Hp1cWVzm/MAHADEV-2-D-011.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-011</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-011" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/bgXMhG4b/MAHADEV-2-D-012.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-012</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-012" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/YFQPS2jr/MAHADEV-2-D-013.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-013</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-013" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/4wnbQw9C/MAHADEV-2-D-014.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-014</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-014" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/j9R4bCKC/MAHADEV-2-D-015.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-015</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-015" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/GfVQ3yq4/MAHADEV-2-D-016.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-016</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-016" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/5gnZtJQc/MAHADEV-2-D-017.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-017</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-017" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/FbGBF1fK/MAHADEV-2-D-018.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-018</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-018" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/4wRFNFpD/MAHADEV-2-D-019.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-019</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-019" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/tMj1RJh8/MAHADEV-2-D-020.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-020</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-020" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/0pfQwtPt/MAHADEV-2-D-021.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-021</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-021" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+<div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+    <img src="https://i.ibb.co/Jw360gsf/MAHADEV-2-D-022.jpg?text=New+Cover" alt="New Cover Name" class="w-full h-80 rounded-lg object-contain">
+    
+    <div class="text-center w-full mt-3">
+        
+        
+        <p class="text-cyan-400 text-lg font-bold">₹149</p>
+        
+        <small class="text-slate-400">Code: MAHADEV-2D-022</small>
+    </div>
+
+    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MAHADEV-2D-022" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Contact to Buy</span>
+    </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                              </div>
+
+        <div id="3d-hard-case-products" class="w-full max-w-7xl hidden product-grid">
+            <h3 class="text-3xl font-semibold text-pink-400 mt-20 mb-6 text-center" style="text-shadow: 0 0 8px #f0f;">3D Hard Cases</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="product-card neon-card rounded-2xl p-3 flex flex-col">
+                    <img src="https://via.placeholder.com/250x450/0ff/000000?text=3D+Hard" alt="Geometric 3D Case" class="w-full h-80 rounded-lg object-contain">
+                    <div class="text-center w-full mt-3">
+                        <h4 class="font-semibold text-base text-slate-200 truncate">Geometric 3D Case</h4>
+                        <p class="text-cyan-400 text-lg font-bold">₹499</p>
+                        <small class="text-slate-400">Code: MC-3D-001</small>
+                    </div>
+                    <a href="https://wa.me/918170930852?text=Hello,%20I'm%20interested%20in%20buying%20the%20cover%20with%20code:%20MC-3D-001" target="_blank" class="whatsapp-buy-btn mt-auto w-full pt-2"><i class="fa-brands fa-whatsapp"></i><span>Contact to Buy</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+  
+  <div id="mugs-view" class="view-screen hidden">
+    <div class="min-h-screen flex flex-col justify-center items-center p-4">
+      <button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button>
+      <h2 class="text-4xl font-bold text-center text-cyan-400 mb-12" style="text-shadow: 0 0 10px #0ff;">Choose a Mug Type</h2>
+      <div class="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-x-16 gap-y-8 w-full px-4">
+        <div class="mug-card neon-card sub-item-card" data-page="white-mug.html"><span>White Mug</span></div>
+        <div class="mug-card neon-card sub-item-card" data-page="inner-colour-mug.html"><span>Inner Colour Mug</span></div>
+        <div class="mug-card neon-card sub-item-card heart-handle" data-page="heart-handle-mug.html"><span>Heart Handle Mug</span></div>
+        <div class="mug-card neon-card sub-item-card" data-page="magic-mug.html"><span>Magic Mug</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="frames-view" class="view-screen hidden"><div class="min-h-screen flex flex-col justify-center items-center p-4"><button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button><div class="text-center p-8 neon-card max-w-lg mx-auto"><i class="fa-solid fa-hourglass-half text-4xl text-pink-500 mb-4" style="text-shadow: 0 0 10px #f0f;"></i><h3 class="text-2xl font-semibold">Coming Soon</h3><p class="text-slate-400">Photo frames are being developed.</p></div></div></div>
+  <div id="cushions-view" class="view-screen hidden"><div class="min-h-screen flex flex-col justify-center items-center p-4"><button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button><div class="text-center p-8 neon-card max-w-lg mx-auto"><i class="fa-solid fa-hourglass-half text-4xl text-pink-500 mb-4" style="text-shadow: 0 0 10px #f0f;"></i><h3 class="text-2xl font-semibold">Coming Soon</h3><p class="text-slate-400">Our cushion collection is on its way.</p></div></div></div>
+  <div id="sippers-view" class="view-screen hidden"><div class="min-h-screen flex flex-col justify-center items-center p-4"><button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button><div class="text-center p-8 neon-card max-w-lg mx-auto"><i class="fa-solid fa-hourglass-half text-4xl text-pink-500 mb-4" style="text-shadow: 0 0 10px #f0f;"></i><h3 class="text-2xl font-semibold">Coming Soon</h3><p class="text-slate-400">Stylish sipper bottles are coming soon.</p></div></div></div>
+  <div id="others-view" class="view-screen hidden"><div class="min-h-screen flex flex-col justify-center items-center p-4"><button class="back-to-home-btn neon-contact-box absolute top-4 left-4"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></button><div class="text-center p-8 neon-card max-w-lg mx-auto"><i class="fa-solid fa-hourglass-half text-4xl text-pink-500 mb-4" style="text-shadow: 0 0 10px #f0f;"></i><h3 class="text-2xl font-semibold">Coming Soon</h3><p class="text-slate-400">More unique gift items are on the horizon.</p></div></div></div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const mainLayout = document.getElementById('main-layout');
+      const categoryViews = document.querySelectorAll('.view-screen');
+      const categoryTabs = document.querySelectorAll('.category-tab');
+      const backToHomeBtns = document.querySelectorAll('.back-to-home-btn');
+      
+      const mobileCoverView = document.getElementById('mobile-cover-view');
+      const mobileSubCategoryCards = mobileCoverView.querySelectorAll('.sub-item-card');
+      const mobileSubCategoryContainer = document.getElementById('mobile-sub-categories');
+      const mobileProductGrids = mobileCoverView.querySelectorAll('.product-grid');
+      const backToMobileSubsBtn = document.getElementById('back-to-mobile-subs');
+
+      function showView(viewId) {
+        categoryViews.forEach(view => view.classList.add('hidden'));
+        const targetView = document.getElementById(viewId);
+        if (targetView) {
+          targetView.classList.remove('hidden');
+          if (viewId === 'mobile-cover-view') {
+            resetMobileView();
+          }
+        }
+      }
+
+      categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetViewId = tab.dataset.target;
+          showView(targetViewId);
+        });
+      });
+
+      backToHomeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          showView('main-layout');
+        });
+      });
+
+      function resetMobileView() {
+        mobileSubCategoryContainer.classList.remove('hidden');
+        mobileProductGrids.forEach(grid => grid.classList.add('hidden'));
+        backToMobileSubsBtn.classList.add('hidden');
+      }
+
+      mobileSubCategoryCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const productTargetId = card.dataset.productTarget;
+          const productGrid = document.getElementById(productTargetId);
+
+          if (productGrid) {
+            mobileSubCategoryContainer.classList.add('hidden');
+            productGrid.classList.remove('hidden');
+            backToMobileSubsBtn.classList.remove('hidden');
+          }
+        });
+      });
+
+      backToMobileSubsBtn.addEventListener('click', () => {
+        resetMobileView();
+      });
+
+    });
+  </script>
+
+  <a href="https://wa.me/918170930852" target="_blank" class="whatsapp-button" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+</body>
+</html>
